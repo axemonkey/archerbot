@@ -154,69 +154,18 @@ const leaveEvt = [
 const welcomeMsg = 'Was anyone looking for the worlds greatest secret agent?' +
   '\n If not, just say my name `Sterling` or `Archer` and I’ll be there... or not. It’s not like I’m your servant like Woodhouse.';
 
-function buildResponses() {
-  return {
-    phrasing,
-    diatribeResponse,
-    dangerZone : dangerZoneResponse,
-    random,
-    joinEvt,
-    leaveEvt,
-    rampage,
-    cantWont,
-    welcomeMsg,
-    ocelot,
-    jazzHands,
-  }
-}
+const responses = {
+  phrasing,
+  diatribeResponse,
+  dangerZone: dangerZoneResponse,
+  random,
+  joinEvt,
+  leaveEvt,
+  rampage,
+  cantWont,
+  welcomeMsg,
+  ocelot,
+  jazzHands,
+};
 
-function all() {
-  const allResponses = [];
-
-  const responses = buildResponses();
-
-  responses.phrasing.forEach(function (phraseResp) {
-    allResponses.push({type: 'PHRASING', text: phraseResp});
-  });
-
-  responses.diatribeResponse.forEach(function (joinResp) {
-    allResponses.push({type: 'DIATRIBE', text: joinResp});
-  });
-
-  responses.joinEvt.forEach(function (joinResp) {
-    allResponses.push({type: 'JOIN', text: joinResp});
-  });
-
-  responses.leaveEvt.forEach(function (leaveResp) {
-    allResponses.push({type: 'LEAVE', text: leaveResp});
-  });
-
-  responses.dangerZone.forEach(function (dangerZoneResp) {
-    allResponses.push({type: 'DANGER_ZONE', text: dangerZoneResp});
-  });
-
-  responses.rampage.forEach(function (rampageResp) {
-    allResponses.push({type: 'RAMPAGE', text: rampageResp})
-  });
-
-  responses.random.forEach(function (randomResp){
-    allResponses.push({type: 'RANDOM', text: randomResp});
-  });
-
-  responses.ocelot.forEach(function (ocelotResp) {
-    allResponses.push({ type: 'OCELOT', text: ocelotResp });
-  });
-
-  responses.jazzHands.forEach(function (jazzHandsResp) {
-    allResponses.push({ type: 'JAZZ_HANDS', text: jazzHandsResp });
-  });
-
-  // console.dir(allResponses);
-  return allResponses;
-}
-
-module.exports = function () {
-  const responses = buildResponses();
-  responses.all = all();
-  return responses;
-}
+module.exports = { responses };
